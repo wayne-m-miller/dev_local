@@ -1,0 +1,32 @@
+# Intellij project and modules
+.idea/
+*.iml
+
+# editor swap and backups
+*~
+*.*~
+*.swp
+
+# logging
+logs/
+*.log
+
+# Vagrant
+.vagrant/
+
+# Packer
+builds/
+http/iso/
+packer_cache/
+
+# downloaded exes
+#   standard
+#     https://storage.googleapis.com/kubernetes-release/release/v1.6.3/bin/linux/amd64/kubectl
+#     https://storage.googleapis.com/kubernetes-release/release/v1.6.3/bin/linux/amd64/kubefed
+#   hp exes
+#     https://s3.amazonaws.com/gcd-rte-downloads/nodeup-1.6.0-mp/kops
+#     https://s3.amazonaws.com/gcd-rte-downloads/nodeup-1.6.0-mp/nodeup
+bin/kops
+bin/kubectl
+bin/kubefed
+bin/nodeup
