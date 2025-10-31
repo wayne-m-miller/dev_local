@@ -1,0 +1,13 @@
+#@IgnoreInspection AddShebang
+# ~/.profile 
+#   called by: bash command interpreter for 
+#   - interactive login shells
+#   - non-interactive login shells w/ --login opt
+#   call precedence: (only first one found is read)
+#   - ~/.bash_profile
+#   - ~/.bash_login
+#   - ~/.profile
+#
+#   see: /usr/share/doc/bash/examples/startup-files
+#
+echo "${HOME}/.profile sourced"

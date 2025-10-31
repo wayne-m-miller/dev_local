@@ -1,0 +1,38 @@
+# Global ignore file
+#    git config --global core.excludesfile ~/.gitignore-global
+#
+
+# Intellij project and modules
+.idea/
+*.iml
+*.iws
+
+
+# Editor swap and backups
+*~
+*.*~
+*.swp
+
+
+# Docker Compose environment files
+.env
+.env-*
+.env-*.env
+
+
+# NPM settings
+.npmrc
+!/home/wayne/Projects/dev/src/dev-ubu-dsk/fixtures/home---milleway/.npmrc
+
+
+# Ruby settings
+.rubocop.yml
+
+
+# Application config and tmp files
+.config-local
+.local
+notification.txt
+*.log
+
+

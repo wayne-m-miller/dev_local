@@ -1,0 +1,73 @@
+<settings>
+  <localRepository>/home/wayne/.m2/repository</localRepository>
+
+  <!--Profiles-->
+  <profiles>
+  </profiles>
+
+  <!-- Server access profiles -->
+  <servers>
+    <server>
+      <id>nexus-it</id>
+      <username>_LYMlXJn</username>
+      <password>6rkCKHYru1_PvoeGS0TDkKJ336uw9ytETRFmhoowdgkM</password>
+    </server>
+    <!-- ping -->
+    <server>
+      <id>hpid-central</id>
+      <username>sTuDN921</username>
+      <password>Ms-QA7S_jYv7tGNNaY0DDSViFRuPbzPshFjMnRKQ6Rpc</password>
+    </server>
+    <!-- wayne.m.miller
+    <server>
+      <id>hpid-central</id>
+      <username>_LYMlXJn</username>
+      <password>6rkCKHYru1_PvoeGS0TDkKJ336uw9ytETRFmhoowdgkM</password>
+    </server>
+    -->
+  </servers>
+  <!-- Active profiles -->
+  <activeProfiles>
+  </activeProfiles>
+</settings>
+
+<!--
+   <activeProfile>hp-id</activeProfile>
+
+      <distributionManagement>
+        <repository>
+          <id>m2-local</id>
+          <url>file:///home/wayne/.m2/repository</url>
+        </repository>
+      </distributionManagement>
+
+     <profile>
+      <id>hp-id</id>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>nexus-it</id>
+          <url>https://nexus-int.corp.hpicloud.net/repository/software-platforms-central</url>
+          <layout>default</layout>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>true</enabled>
+          </snapshots>
+        </pluginRepository>
+      </pluginRepositories>	  
+      <repositories>
+        <repository>
+          <id>nexus-int</id>
+          <url> https://nexus-int.corp.hpicloud.net/repository/software-platforms-central</url>
+          <layout>default</layout>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+        </repository>
+    </profile>
+
+-->

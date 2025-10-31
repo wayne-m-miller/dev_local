@@ -1,0 +1,18 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/terra-shell
+#   HashiCorp Terraform and Terragrunt environment shell
+#
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   terraform and terragrunt bin paths
+#   path reset to system shell path, ensures isolation
+hash -r 2>/dev/null
+export PATH=${ENV_SHELL_PATH}
+
+source ~/.local/share/bash_env.d/aws_python3.9-shell
+export TERRAFORM_HOME=${HOME}/.local/share/terra_lib.d/terraform-v1.3.10
+export TERRAGRUNT_HOME=${HOME}/.local/share/terra_lib.d/terragrunt-v0.42.7
+export PATH=${TERRAGRUNT_HOME}/bin:${TERRAFORM_HOME}/bin:${PATH}
+export PS1="(terra)$PS1"
+

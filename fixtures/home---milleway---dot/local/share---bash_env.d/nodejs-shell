@@ -1,0 +1,34 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/nodejs-shell
+#   NodeJS w/ Node Version Manager (NVM) and Yarn package manager environment shell
+#
+#   NOTE: nvm is a bash function and attempting a `which nvm` returns nothing
+#
+
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to system shell path, ensures isolation
+#   yarn paths
+#   nvm base path
+hash -r 2>/dev/null
+export PATH="${HOME}/.yarn/bin:${HOME}/.config/yarn/global/node_modules/.bin:${ENV_SHELL_PATH}"
+export NVM_DIR="${HOME}/.nvm"
+
+
+# Initialization
+#   node pack manager, nvm, nexus user and password is most current
+pw="$(/bin/cat ${HOME}/.ssh/config.pw)"
+usr_pw_b64=$(printf 'wayne.m.miller@hp.com:'${pw} | base64)
+sed -i 's/^_auth=.*$/_auth='${usr_pw_b64}'/g' ~/.npmrc
+
+
+# Shell
+#   nodejs environment
+#   nodejs bash completions
+source ${NVM_DIR}/nvm.sh
+source ${NVM_DIR}/bash_completion
+
+
+
+

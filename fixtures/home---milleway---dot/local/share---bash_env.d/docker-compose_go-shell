@@ -1,0 +1,29 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/docker-compose_go-shell
+#   Docker Compose Go and AWS EKS Python 3.9 environment shell
+#
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to docker compose plugin path + system shell path, isolated environment
+#   python 3.9 utf
+#   aws defaulted to HPID CD
+hash -r 2>/dev/null
+export PATH=${ENV_SHELL_PATH}
+export PYTHONUTF8=1
+export PYTHONUNBUFFERED=1
+
+#  read only hpid-dev:EKSGetTokenAuth
+export AWS_DEFAULT_PROFILE=us_cd_w2_ro
+export AWS_PROFILE=us_cd_w2_ro
+
+#  k8s config
+export KUBECONFIG=${HOME}/.hpid/kube/cli/us-cd/config.aws-eks_hpid_us-cd_kube002
+
+# Shell
+#   Python3 venv virtual environment
+#   path append python bin
+#   path append docker compose plugin bin
+source  ~/.local/share/python_env.d/aws_python3.9/bin/activate
+export PATH=${HOME}/.local/share/python_env.d/aws_python3.9/bin:${ENV_SHELL_PATH}
+export PATH=${HOME}/.docker/cli-plugins:${PATH}

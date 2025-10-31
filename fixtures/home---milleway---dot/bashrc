@@ -1,0 +1,130 @@
+#@IgnoreInspection BashAddShebang
+# ~/.bashrc
+#   bash command interpreter startup file
+#
+#   called for
+#   - interactive non-login shells
+#   - non-interactive login shells w/ --login opt
+#
+#   call guard when: non-interactive shell
+#
+#   see: /usr/share/doc/bash/examples/startup-files
+#
+case $- in
+    *i*) ;;
+      *) return;;
+esac
+echo "$( cd $(dirname ${BASH_SOURCE[0]}); pwd )/$(basename ${BASH_SOURCE[0]}) sourced"
+
+
+# history
+#   see: bash(1) for more options
+#
+
+#   no duplicate lines 
+#   no lines starting with space
+HISTCONTROL=ignoreboth
+
+#   append to history file 
+#   no overwrite
+shopt -s histappend
+
+#   max length
+HISTSIZE=1000
+
+#   max file size
+HISTFILESIZE=2000
+
+
+# window resizing
+#   update the values of LINES and COLUMNS
+#
+shopt -s checkwinsize
+
+
+# pathname expansion context
+#   when set, the pattern "**" matchs 
+#   - all files 
+#   - zero or more directories and subdirectories
+#
+####shopt -s globstar
+
+
+# less
+#    make more friendly for non-text input files
+#
+#    see: lesspipe(1)
+#
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+
+
+# shell title & prompt prefix
+#
+
+#   identify the chroot used in the prompt
+if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+    debian_chroot=$(cat /etc/debian_chroot)
+fi
+
+#   title to user@host:dir
+case "$TERM" in
+  xterm*|rxvt*)
+    PS1='\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h\a\]'
+    ;;
+  *)
+    PS1=''
+    ;;
+esac
+
+#   colored prompt
+####force_color_prompt=yes
+case "${TERM}" in
+  *color) color_prompt=yes;;
+esac
+
+if [ -n "${force_color_prompt}" ]; then
+  if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
+    # We have color support; assume it's compliant with Ecma-48
+    # (ISO/IEC-6429). (Lack of such support is extremely rare, and such
+    # a case would tend to support setf rather than setaf.)
+    color_prompt=yes
+  else
+    color_prompt=
+  fi
+fi
+
+#   prefix
+if [ "${color_prompt}" = yes ]; then
+  PS1=$PS1'${debian_chroot:+(${debian_chroot})}\[\033[01;34m\]$(pwd)\[\033[00m\]'
+else
+  PS1=$PS1'${debian_chroot:+(${debian_chroot})}$(pwd)'
+fi
+
+
+# local user profiles
+#
+for bash_resource in ~/.local/etc/profile.d/*; do
+  source ${bash_resource}
+done
+
+
+# programmable completion  
+#
+if ! shopt -oq posix; then
+  if [ -f /usr/share/bash-completion/bash_completion ]; then
+    source /usr/share/bash-completion/bash_completion
+  elif [ -f /etc/bash_completion ]; then
+    source /etc/bash_completion
+  fi
+fi
+
+
+# prompt suffix
+#   command entry on new line
+#   undefine prompt vars
+#
+PS1=$PS1'\n$ '
+unset color_prompt force_color_prompt
+
+
+

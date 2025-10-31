@@ -1,0 +1,6 @@
+# ~/.devenv_profile: executed by gcd dev-env vagrant.
+echo "$( cd $(dirname ${BASH_SOURCE[0]}); pwd )/$(basename ${BASH_SOURCE[0]}) sourced"
+
+if [ -f "${HOME}/.bashrc" ]; then
+  source ~/.bashrc
+fi

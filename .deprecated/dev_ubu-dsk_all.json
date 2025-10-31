@@ -1,0 +1,19 @@
+{
+
+  "provisioners": [{
+    "type": "shell",
+    "execute_command": "echo 'vagrant' | {{.Vars}} sudo -S -E bash '{{.Path}}'",
+    "scripts": [
+      "scripts/setup.sh",
+      "scripts/netcfg_ipv6.sh",
+      "scripts/ca_certs.sh",
+      "scripts/vagrant.sh",
+      "scripts/vboxguest.sh",
+      "scripts/apt_repos.sh",
+      "scripts/apt_pkgs.sh",
+      "scripts/docker.sh",
+      "scripts/git.sh",
+      "scripts/cleanup.sh"
+    ]
+  }]
+}

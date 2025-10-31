@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -e
+
+#PACKER_LOG (Controls whether to log to stderr or not.)
+#PACKER_LOG_PATH (Where to save the log file, if PACKER_LOG is set.)
+#PACKER_CONFIG (Where "core configuration" is stored, but the details on using that file are pretty thin.)
+#PACKER_CACHE and PACKER_CACHE_DIR (Where to put the packer_cache/ working folder.)
+
+#rm packer_virtualbox_virtualbox.box || true
+
+#export PACKER_LOG=1
+packer build -only=virtualbox dev_debian.json
+vagrant box remove dev-debian-9.4.0-1526544287.box || true
+vagrant box add dev-debian-9.4.0 ./builds/dev-debian-9.4.0-1526581345.box

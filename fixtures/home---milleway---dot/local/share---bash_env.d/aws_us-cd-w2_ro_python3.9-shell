@@ -1,0 +1,32 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/aws_us-cd-w2_python3.9-shell
+#   AWS Python 3.9 environment shell
+#
+
+cd
+
+# Aliases
+#   aws ecr override (TODO: needed?)
+#     --profile use env var AWS_DEFAULT_PROFILE
+#     --region us-west-2 (all ECRs come from this region)
+###alias aws-ecr_p='$(aws ecr get-login --profile saml_prod_ro --no-include-email)'
+
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to system shell path, ensures isolation
+#   python 3.9 utf
+#   aws defaulted to HPID CD us-west-2
+hash -r 2>/dev/null
+export PATH=${ENV_SHELL_PATH}
+export PYTHONUTF8=1
+export PYTHONUNBUFFERED=1
+export AWS_DEFAULT_PROFILE=us_cd_w2_ro
+export AWS_PROFILE=us_cd_w2_ro
+
+
+# Shell
+#   Python3 venv virtual environment
+#   path append python bin
+source  ~/.local/share/python_env.d/aws_python3.9/bin/activate
+export PATH=${HOME}/.local/share/python_env.d/aws_python3.9/bin:${ENV_SHELL_PATH}

@@ -1,0 +1,16 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/authly_python3.9-shell
+#   Authly Python 3.9 environment shell
+#
+
+# Envs 
+#   path reset to system shell path, ensures isolation
+#   locale utf-8
+export PATH=${ENV_SHELL_PATH}
+export PYTHONUTF8=1
+
+
+# Shell
+#   Python3 venv virtual environment
+
+source ~/.local/share/python_env.d/authly_python3.9/bin/activate

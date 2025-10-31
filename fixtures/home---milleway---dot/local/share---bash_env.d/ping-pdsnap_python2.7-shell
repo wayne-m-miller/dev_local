@@ -1,0 +1,18 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/ping-pdsnap_python2.7-shell
+#   Ping Pd Snap Python 2.7 environment shell
+#
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to system shell path, ensures isolation
+#   locale utf-8
+hash -r 2>/dev/null
+export PATH=${ENV_SHELL_PATH}
+#   Python 2.7
+LC_CTYPE=C.UTF-8
+PYTHONIOENCODING=utf-8:surrogateescape
+
+# Shell
+#   Python2.7 virtualenv virtual environment
+source  ~/.local/share/python_env.d/ping-pdsnap_python2.7/bin/activate

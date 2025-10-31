@@ -1,0 +1,22 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/aws_python3.9-shell
+#   AWS Python 3.9 environment shell
+#
+
+
+# Envs 
+#   path reset to system shell path, ensures isolation
+#   locale utf-8
+#   aws defaulted to CWP
+export PATH=${ENV_SHELL_PATH}
+export PYTHONUTF8=1
+export AWS_DEFAULT_PROFILE=saml
+export AWS_PROFILE=saml
+
+
+# Shell
+#   Python3 venv virtual environment
+#   path append python bin
+source  ~/.local/share/python_env.d/aws_python3.9/bin/activate
+export PATH=/home/wayne/.local/share/python_env.d/aws_python3.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+

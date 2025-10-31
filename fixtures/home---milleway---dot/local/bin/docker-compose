@@ -1,0 +1,13 @@
+#!/usr/bin/bash
+#
+# Docker Compose shell script
+#
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to docker compose plugin path + system shell path, isolated environment
+hash -r 2>/dev/null
+export PATH=/home/wayne/.docker/cli-plugins:/home/wayne/.local/share/python_env.d/docker-compose_python3.9/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+/home/wayne/.docker/cli-plugins/docker-compose ${@}
+

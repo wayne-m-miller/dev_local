@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#
+# AWS CLI wrapper script
+#
+#
+
+# Script required predefined variables
+script_name='AWS CLI'
+script_pname=$( cd $( dirname ${0} ) && pwd )
+if [[ -z ${script_pname} || "${script_pname}" == '' ]] ; then
+  printf '%b: aborted, var script_pname N/A' "${script_name}"
+  exit 1
+fi
+
+# Cmd in Sub-Shell Environment
+(
+  source ~/.local/share/bash_env.d/aws_us-cd-w2_python3.9-shell &&
+  aws ${@}
+)
+
+

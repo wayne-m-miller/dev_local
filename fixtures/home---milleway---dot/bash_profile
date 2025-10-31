@@ -1,0 +1,27 @@
+#@IgnoreInspection BashAddShebang
+# ~/.bash_profile
+#   bash command interpreter startup file
+#
+#   called for
+#   - interactive login shells
+#   - non-interactive login shells w/ --login opt
+#
+#   note: only first found read
+#   - ~/.bash_profile
+#   - ~/.bash_login
+#   - ~/.profile
+#
+#   see: /usr/share/doc/bash/examples/startup-files
+#
+echo "${HOME}/.bash_profile sourced"
+
+
+# bashrc
+#   call interactive non-login shell startup file
+# 
+if [ -f ${HOME}/.bashrc ] ; then
+  source ${HOME}/.bashrc
+else
+  echo 'ERROR: .bashrc not found'
+fi
+

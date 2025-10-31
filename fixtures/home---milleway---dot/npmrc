@@ -1,0 +1,18 @@
+; all registries
+always-auth=true
+email=wayne.m.miller@hp.com
+
+; hp it nexus registry 
+registry=https://nexus-int.corp.hpicloud.net/repository/npm-hpid-central/
+
+; hp it nexus registry, mycreds alias
+@mycredentials;registry=https://nexus-int.corp.hpicloud.net/repository/npm-hpid-central/
+
+; hp it nexus registry creds
+//nexus-int.corp.hpicloud.net/repository/npm-hpid-central/:_auth=X0xZTWxYSm46NnJrQ0tIWXJ1MV9Qdm9lR1MwVERrS0ozMzZ1dzl5dEVUUkZtaG9vd2Rna00=
+
+; npm registry 
+@npmjs:registry=https://registry.npmjs.org
+
+; experimental settings
+; - strict-ssl=false

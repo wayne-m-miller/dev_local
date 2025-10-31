@@ -1,0 +1,39 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/aws-eks_python3.9-shell
+#   AWS EKS HPID Python 3.9 environment shell
+#
+
+cd
+
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to system shell path, ensures isolation
+#   python 3.9 utf
+#   aws defaulted to us_prod_w2_ro
+hash -r 2>/dev/null
+export PATH=${ENV_SHELL_PATH}
+export PYTHONUTF8=1
+export PYTHONUNBUFFERED=1
+
+#  read only
+export AWS_DEFAULT_PROFILE=us_prod_w2_ro
+export AWS_PROFILE=us_prod_w2_ro
+
+#  proxies
+# > As of 08/2023, GlobalProtect VPN needed, DirectAccess VPN TBD
+#export HTTP_PROXY="http://proxy-llb1-zpse-pdc03.us.hpicorp.net:8080"
+#export HTTPS_PROXY="http://proxy-llb1-zpse-pdc03.us.hpicorp.net:8080"
+export http_proxy="http://proxy-llb1-zpse-pdc03.us.hpicorp.net:8080"
+export https_proxy="http://proxy-llb1-zpse-pdc03.us.hpicorp.net:8080"
+export no_proxy="localhost,127.0.0.1,.hpicorp.net,15.0.0.0/8,16.0.0.0/8"
+
+#  k8s config
+export KUBECONFIG=${HOME}/.hpid/kube/cli/us-prod/config.aws-eks_hpid_us-prod_kube002
+
+
+# Shell
+#   Python3 venv virtual environment
+#   path append python bin
+source  ~/.local/share/python_env.d/aws_python3.9/bin/activate
+export PATH=${HOME}/.local/share/python_env.d/aws_python3.9/bin:${ENV_SHELL_PATH}

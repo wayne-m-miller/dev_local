@@ -1,0 +1,19 @@
+#@IgnoreInspection BashAddShebanga
+# ~/.local/share/bash_env.d/ping_python2.7-shell
+#   Ping Python 2.7 environment shell
+#
+
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to system shell path, ensures isolation
+#   aws defaulted to HPID CD
+hash -r 2>/dev/null
+export PATH=${ENV_SHELL_PATH}
+export AWS_DEFAULT_PROFILE=saml
+export AWS_PROFILE=saml
+
+
+# Shell
+#   Python2 virtualenv virtual environment
+source  ~/.local/share/python_env.d/ping_python2.7/bin/activate

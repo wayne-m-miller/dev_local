@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#
+# Authly AWS Creds script
+#
+#
+
+# Script required predefined variables
+script_name='Authly AWS Creds'
+script_pname=$( cd $( dirname ${0} ) && pwd )
+if [[ -z ${script_pname} || "${script_pname}" == '' ]] ; then
+  printf '%b: aborted, var script_pname N/A' "${script_name}"
+  exit 1
+fi
+
+# Cmd in Sub-Shell Environment
+(
+  ~/.local/share/python_env.d/authly_python3.9/bin/authly
+)
+
+# Inject new env vars into current
+source ~/.aws/credentials.env

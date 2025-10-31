@@ -1,0 +1,65 @@
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN5RENDQWJDZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFWTVJNd0VRWURWUVFERXdwcmRXSmwKY201bGRHVnpNQjRYRFRJd01EUXlNREV6TVRZME4xb1hEVE13TURReE9ERXpNVFkwTjFvd0ZURVRNQkVHQTFVRQpBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUJBS2NRCmN3QlVEeFVHNCtJbGdEUElWRHRIcXgwazZJa2phSUlSTHpzdzQ4YldoV0UwZzdCM3VqdlZXaFcybE5sTENtZVoKQkVXVmQzN085RGlFalMzaitvaHN4clN0SmNHZkJPdFlUeTZ4Wi9LUmk3azZ6cWtMVHVSL0JzcVFEWnVsUzhRQQpRMzhpYTRtdVovWkozeHpwdHBjaFRDN21ud05QWVFXSlNPbjdHaEJmUUVmckhVcU92MnpzTnJjSFJGODdVK0N1Cmt4SEg4YXdzZDBsUC9NZjJlMWhXMXFieHI4SUFwNWhybmg0b3FkVnUzTVU0VlpUV1JObjdtbXpsNkdoK1FObWoKTWd3ZjNCallWaUVCd2hjVnU3b1Y5RjVTeW5pYlFwbGMxMDV2WU1NaDI5MzZ2NTJsNnFvYjZScUQwK3RUNXRHVQoxMDFvT1V0cVUyRWE4Wk11OFNNQ0F3RUFBYU1qTUNFd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWRFd0VCCi93UUZNQU1CQWY4d0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFDYXpjbWdzVU5ncDlnVjB0TkdoajYreXNHZkQKVC9vUmM1VTBWbnlXQkJzUGcxYVcrK2d5cHI5Wm0zeHNHTGtOc2NaeHdFQm1laS9yTmhVK01vdHJFN0xvaWtRNQpTbGxrQWFSWEhOOURqV2ZJTEJlSm94UHVSWVE1Y0NnV2xpNDViQnZLaFNDbE9USUVQUi9lNWpLYXMzaUtwTThUClE0b3lVdzhCMkpyOGt0RENTMFJwYkQ3TFlBY3MwVmUwbVQzNEpCc0RzekpWRzdjZk9BSHNDSmlJZFU2TWkxbzQKRFRWZkNWS3BKR25SWFlVbjNsblFYajNKT3pTZC9TT3hKUkx1dWtqS2U1SzZDNXYzcjhobGxPcUg0LzZKeFZtLwpKellKL293bnNmby9BYXlxMWN4REZmKzd0RmhPSVRWOFlBZkhKeDRPY2hxcVZ3Tk51ZVhXZ2JCbStEST0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+    server: https://74FDCBB9DB91EFE28938165902C9959E.yl4.us-east-1.eks.amazonaws.com
+  name: kube002-us-east-1
+- cluster:
+    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN5RENDQWJDZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFWTVJNd0VRWURWUVFERXdwcmRXSmwKY201bGRHVnpNQjRYRFRJd01EUXhNakU0TURReE4xb1hEVE13TURReE1ERTRNRFF4TjFvd0ZURVRNQkVHQTFVRQpBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUJBT1lUCi9zc3hWbkdzeWxhM0laK2VjU25DdGFGYTBiQ2pHb25PVDVZZlZ3Rk02ZXM3UUFURnNGeXh0dmZnZFZXZ0tmZ24KT0RtT2dUUWlqL0VST0QyYklCZUhPMFBKTnZaanNrbzQ3RnFGUFZKeHFKZXhyMFI0MTJiME5MejZjK2xQSHYvNwp6S3lMbm5seGUxTk12OWVMZzdCbXp1QVUwOUFEUHBWTDRFZkR5WlZzaHR4UkVYMi84SVJ2WDV4V2RNSW5JS1laCjF1L3FkU2loWjV6SU9WK25NTmNMYXNrWDN3VitqdkNJcjBRR2FUbk9QTG42cjRaRDBNMXRQLzNQVVQ0MEpFc2oKNG9STXQrcW5iMVh4NTdqY1RWeTJJY1dUYWEyVG5aeEVKVHBwNG0wYjVQNFBUbHlTejdUTWhyclY5eDlsdUcwVgpxeWdiTXdJWFNmQ3kxY1ltVC9VQ0F3RUFBYU1qTUNFd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWRFd0VCCi93UUZNQU1CQWY4d0RRWUpLb1pJaHZjTkFRRUxCUUFEZ2dFQkFJcCtHRjlCMDBubEdWTEhtNWQ3L2s4cFp1MHQKTlA2OE5vaE5iTFA1c2lMZXhxOEtmRHVjenFGT2tuMWZ1RmdhTGYxMGNYaFp3K2dBMlpXdExMM2lYa25IWXRrUQpOZWY1bitzVmRpODI1a2FibEtOMnZBK0s4MzByQ1RRbWNIbmQxY2d0MnpsRHQ0RFZkenFqZitVVitVcW9kcXZUCkpKcGNZYjBGOWpUT255UUo3UU9qZk9qMWxQblZMeWxEUXozektPd3kvbzBsV3d4VHdBQnVMVzJ2OWdkZlAzR0wKblZYSmJWS3ZhbW1iUi80OGo3UzFOb3N3NDZlSDZUYlo0ZlUxanR2ZUtvT2dQU2JRTy9kV2NlR3VMV04zVFJvYgptNDJIRHJtb0lXcDFvUk9LUGtya0JCdEJFUmllbGNCWDZXRUpJNE8rU0sxS2tDaG5oK3dkMklBY1R5RT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+    server: https://DF46C1C89E870708624C07005C2F6C00.gr7.us-west-2.eks.amazonaws.com
+  name: kube002-us-west-2
+contexts:
+- context:
+    cluster: kube002-us-east-1
+    user: kube002-us-east-1
+  name: us-east-1
+- context:
+    cluster: kube002-us-west-2
+    user: kube002-us-west-2
+  name: us-west-2
+current-context: us-west-2
+kind: Config
+preferences: {}
+users:
+- name: kube002-us-east-1
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      command: aws
+      args:
+      - --region
+      - us-east-1
+      - eks
+      - get-token
+      - --cluster-name
+      - kube002-us-east-1
+      - --role-arn
+      - arn:aws:iam::120744138334:role/runway-kube002-us-east-1-hpid-co20220824152505048000000002
+      env:
+      - name: AWS_DEFAULT_PROFILE
+        value: us_cd_e1_ro
+      - name: AWS_PROFILE
+        value: us_cd_e1_ro
+      interactiveMode: IfAvailable
+      provideClusterInfo: false
+- name: kube002-us-west-2
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      command: aws
+      args:
+      - --region
+      - us-west-2
+      - eks
+      - get-token
+      - --cluster-name
+      - kube002-us-west-2
+      - --role-arn
+      - arn:aws:iam::120744138334:role/runway-kube002-us-west-2-hpid-co20220824152604149500000001
+      env:
+      - name: AWS_DEFAULT_PROFILE
+        value: us_cd_w2_ro
+      - name: AWS_PROFILE
+        value: us_cd_w2_ro
+      interactiveMode: IfAvailable
+      provideClusterInfo: false

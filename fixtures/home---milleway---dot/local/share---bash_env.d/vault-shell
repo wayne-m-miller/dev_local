@@ -1,0 +1,34 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/vault-shell
+#   HashiCorp Vault environment shell
+#
+
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to system shell path, ensures isolation
+#   hd id vault service
+hash -r 2>/dev/null
+export PATH="${ENV_SHELL_PATH}"
+export VAULT_ADDR=https://secrets.id.hpcwp.com:8200
+
+#
+# echo ' time constrained token ( get from service owner )' 
+# echo '   export VAULT_TOKEN=s.aA0aA0aA0aA0aA0aAzaA0aA0'
+# echo ''
+# echo ' vault read'
+# echo '   cwp/(prod|cd|dev)/ping/(|dev/|qa/|staging/)credentials/common/rootUser'
+# echo '   cwp/(prod|cd|dev)/ping/(|dev/|qa/|staging/)credentials/common/brokerUser'
+# echo '   cwp/(prod|cd|dev)/ping/(|dev/|qa/|staging/)credentials/common/proxyUser'
+# echo '   cwp/(prod|cd|dev)/ping/(|dev/|qa/|staging/)credentials/common/sync_user'
+# echo ''
+# echo '   cwp/(prod|cd|dev)/ping/(|dev/|qa/|staging/)credentials/common/adminUID'
+# echo '   cwp/(prod|cd|dev)/ping/(|dev/|qa/|staging/)credentials/common/gcdmonitoring'
+# echo '   cwp/(prod|cd|dev)/ping/(|dev/|qa/|staging/)credentials/common/eventsSync'
+# echo ' vault list'
+# echo '   cwp/(prod|cd|dev)/ping/(|dev/|qa/|staging/)credentials/common'
+
+
+
+
+

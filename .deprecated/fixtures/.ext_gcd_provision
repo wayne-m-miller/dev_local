@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+
+# Papa patches
+
+# ~/.devenv_profile: executed by gcd dev-env vagrant.
+echo "$( cd $(dirname ${BASH_SOURCE[0]}); pwd )/$(basename ${BASH_SOURCE[0]}) sourced"
+
+export DEBIAN_FRONTEND=noninteractive
+
+
+chown -h vagrant:vagrant /home/vagrant/.bash_profile
+chown -h vagrant:vagrant /home/vagrant/.devenv_profile
+chown -h vagrant:vagrant /home/vagrant/.aws
+chown -h vagrant:vagrant /home/vagrant/.gitconfig
+chown -h vagrant:vagrant /home/vagrant/.kube
+chown vagrant:vagrant /home/vagrant/.wget-hsts
+
+symlink '.gcd_dev-env/.bashrc' '.bashrc'
+
+# TODO: Move into .bash directory
+symlink '.gcd_dev-env/.bash_aliases' '.bash_aliases'
+symlink '.gcd_dev-env/.bash_functions' '.bash_functions'
+symlink '.gcd_dev-env/.bash_env' '.bash_env'
+
+symlink '.docker' '.docker'
+symlink '.grapes' '.grapes'
+
+
+symlink '.gcd_dev-env/.ssh-keys/kube' '.ssh/kube'
+
+
+symlink '.gcd/bin' '_bin'
+symlink 'Projects/gcd/hpit-aws-login/ws/src/gcd-aws-it-login/IT-aws-login.py' 'bin/hpit-aws-login'
+
+# NOTE: Using gnome keyring, requires unity desktop
+#   see https://wiki.gnome.org/Projects/GnomeKeyring
+#   see http://blog.iqandreas.com/git/storing-https-authentication-in-ubuntu-and-arch-linux
+#   apt install --yes libgnome-keyring-dev
+#   (cd /usr/share/doc/git/contrib/credential/gnome-keyring && make)
+#   cp -f /usr/share/doc/git/contrib/credential/gnome-keyring/git-credential-gnome-keyring /usr/local/bin/git-credential-gnome-keyring
+#   git config --global credential.helper /usr/local/bin/git-credential-gnome-keyring
+if [ -e "/home/vagrant/shared/.git-credentials" ]; then
+  symlink '.git-credentials' '.git-credentials'
+  git config --global credential.helper store
+fi
+
+# Make sure ~/.docker folder exists
+mkdir /home/vagrant/.docker
+
+# Make vagrant scripts executable
+chmod +x /home/vagrant/bin/*
+
+# python
+sudo apt install --yes build-essential libssl-dev libffi-dev python-dev
+sudo apt install --yes python-pip
+
+# Debian security policy states /usr/local owner:group should be root:root, python 2 sets to root:staff
+sudo chown -R root:root /usr/local/lib
+
+sudo adduser vagrant staff
+sudo pip install aws --upgrade
+sudo pip install awscli --upgrade
+sudo pip install pip --upgrade
+sudo pip install boto --upgrade
+sudo pip install bs4 --upgrade
+sudo pip install requests --upgrade

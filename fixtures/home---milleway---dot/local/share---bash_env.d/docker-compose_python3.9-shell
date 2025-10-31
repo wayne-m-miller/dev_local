@@ -1,0 +1,18 @@
+#@IgnoreInspection BashAddShebang
+# ~/.local/share/bash_env.d/docker-compose_python3.9-shell
+#   Docker Compose Python 3.9 environment add on shell
+#
+
+# Envs 
+#   hash reset to purge history, w/o path reset may not be respected
+#   path reset to system shell path, ensures isolation
+#   locale utf-8
+hash -r 2>/dev/null
+export PATH=${ENV_SHELL_PATH}
+export PYTHONUTF8=1
+export PYTHONUNBUFFERED=1
+
+
+# Shell add-on
+#   Python3 venv virtual environment
+source ~/.local/share/python_env.d/docker-compose_python3.9/bin/activate

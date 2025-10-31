@@ -1,0 +1,107 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+# TODO: lib
+# cwd = Dir.pwd
+# lib = File.join(cwd, 'lib')
+#$LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
+#
+# vagrant up --provider 'vmware_desktop' &> ./.vagrant/machines/dev-debian-v1/vmware-desktop_vagrant.log
+#
+# VMWare 12 and vagrant-vmware-workstation 4.0.23.
+# https://github.com/hashicorp/vagrant/issues/9348
+
+private_key = File.expand_path(File.join(Dir.home, '.ssh/id_rsa'))
+public_key = File.expand_path(File.join(Dir.home, '.ssh/id_rsa.pub'))
+
+
+Vagrant.configure('2') do |config|
+
+  config.vm.hostname = 'dev-debian-v1'
+  #box_name = 'dev-debian-9.4.0-1526581345' #File.basename(Dir['builds/dev-debian-9.4.0*.box'].sort.last, '.*')
+  box_name = 'generic/debian9'
+  config.vm.box = box_name
+  #config.vm.box_url = "file://./builds/#{box_name}.box"
+  config.vm.guest = :debian
+  #config.vm.guest = :debian
+  config.vm.define('dev_ubu-dsk_v1')
+  config.vm.hostname = 'dev-ubu-dsk-v1'
+
+
+  # VB Guest Additions configuration:
+  #
+  if Vagrant.has_plugin?('vagrant-vbguest')
+    config.vbguest.auto_reboot = true
+  else
+    puts '.'
+    puts 'WARN: Could not find vagrant-vbguest plugin.'
+    puts 'INFO: This plugin is highly recommended as it ensures that your VB guest additions are up-to-date.'
+    puts 'INFO: $ vagrant plugin install vagrant-vbguest'
+    puts '.'
+  end
+
+
+  # Proxy
+  #
+  if ENV.key?('http_proxy') and Vagrant.has_plugin?('vagrant-proxyconf')
+    proxy_url = ENV['http_proxy']
+    apt_proxy_url = "#{proxy_url}/"
+
+    config.apt_proxy.http  = apt_proxy_url
+    config.apt_proxy.https = apt_proxy_url
+    config.proxy.http      = proxy_url
+    config.proxy.https     = proxy_url
+    config.proxy.no_proxy  = <<-EOS.gsub(/^[\s\t\n]+/, '')
+      127.0.0.1,127.0.1.1,localhost,
+      milleway6,milleway6.auth.hpicorp.net,#{config.vm.hostname},127.0.0.0/8,
+      10.0.0.0/8,192.168.0.0/16,
+      15.0.0.0/9,16.192.0.0/10,172.16.0.0/12,192.56.0.0/16,130.31.0.0/16,141.180.0.0/16,146.204.0.0/16,146.205.0.0/16
+      EOS
+  end
+
+  # SSH configuration:
+  #   Forward X11 so you can use tools such as VisualVM
+  #   Ensures the vagrant user is configured to use your keypair.
+  #
+  #config.ssh.forward_agent = true
+  #config.ssh.forward_x11 = true
+  if File.exist?(private_key) && File.exist?(public_key)
+    puts '.'
+    puts 'INFO: Configuring the vagrant box to use your own keypair.'
+    puts "INFO: * [private key]: #{private_key}"
+    puts "INFO: * [public  key]: #{public_key}"
+    puts '.'
+    config.ssh.insert_key = false
+    config.ssh.private_key_path = [private_key, '~/.vagrant.d/insecure_private_key']
+    config.vm.provision('file', source: public_key, destination: '~/.ssh/authorized_keys')
+    config.vm.provision('file', source: private_key, destination: '~/.ssh/id_rsa')
+  else
+    puts '.'
+    puts 'WARN: Could not find either your private or public keys in the default locations.'
+    puts "INFO: * [private key]: #{private_key}"
+    puts "INFO: * [public  key]: #{public_key}"
+    puts 'WARN: The vagrant box is going to be configured with its own self-created keypair.'
+    puts '.'
+  end
+
+  #config.vm.provision('file', source: 'fixtures/.vbox_version', destination: '~/.vbox_version')
+  #config.vm.provision('file', source: 'fixtures/.bashrc', destination: '~/.bashrc')
+  #config.vm.provision('file', source: 'fixtures/.bash/aliases', destination: '~/.bash/aliases')
+  #config.vm.provision('file', source: 'fixtures/.bash/env', destination: '~/.bash/env')
+  #config.vm.provision('file', source: 'fixtures/.bash/env_proxy', destination: '~/.bash/env_proxy')
+  #config.vm.provision('file', source: 'fixtures/.bash/functions', destination: '~/.bash/functions')
+  #config.vm.provision('file', source: 'fixtures/.bash/post', destination: '~/.bash/post')
+
+  #config.vm.synced_folder('/Projects', '/home/vagrant/Projects', create: true)
+
+  config.vm.provider :virtualbox do |vb|
+    vb.customize ['modifyvm', :id, '--name', config.vm.hostname]
+  end
+  config.vm.provider :vmware_desktop do |vd, override|
+    #vd.customize ['modifyvm', :id, '--name', config.vm.hostname]
+    #vd.gui = true
+    # VMWare port forwarding bug
+    vd.ssh_info_public = true
+    vd.whitelist_verified = true
+  end
+end
